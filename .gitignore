@@ -1,0 +1,47 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Offline Model Weights & Caches (recreated via setup_models.py)
+models/
+*.onnx
+*.safetensors
+*.bin
+*.tflite
+*.ckpt
+*.pt
+*.pth
+
+# Runtime Outputs & Diagnostic Traces
+output/
+debug/
+photobooth_print.png
+photobooth_print.jpg
+
+# Root Debug & Experiment Image Artifacts
+debug_*.png
+debug_*.jpg
+path_b_test_output.jpg
+test_inswapper_direct.jpg
+test_slot1_output.jpg
+user_body_inspect.png
+user_real_path_b_final.jpg
+way_a_refined_result.jpg
+
+# Large Unreferenced Sample Photos (sample_input.jpg is kept for tests)
+assets/samples/
+
+# Logs, IDE & OS Files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

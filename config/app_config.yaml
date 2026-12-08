@@ -1,0 +1,28 @@
+profile: "dev"                     # Switch to "prod" for production mode
+
+hardware:
+  device: "cuda"                   # "cuda" | "cpu"
+  vram_budget_gb: 3.2
+  torch_dtype: "float16"
+
+offline:
+  HF_HOME: "models/hf_cache"
+  TRANSFORMERS_OFFLINE: "1"
+  HF_HUB_OFFLINE: "1"
+
+models:
+  segmentation:
+    backend: "birefnet_onnx"
+    path: "models/segmentation/birefnet.onnx"
+  classification:
+    backend: "insightface"
+    root: "models/detection"
+  generation:
+    dev:
+      backend: "sd15_inpaint"
+      path: "models/dev_generators/sd15_inpaint"
+    prod:
+      backend: "sdxl_inpaint"
+      path: "models/prod_generators/sdxl_inpaint"
+
+active_scenario: "config/scenarios/drafting_committee.yaml"

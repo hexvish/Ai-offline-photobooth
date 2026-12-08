@@ -1,0 +1,61 @@
+name: "drafting_committee"
+base_image: "assets/scenarios/drafting_committee.jpg"
+occlusion_mask: "assets/scenarios/drafting_committee_occlusion.png"
+keep_out_mask: "assets/scenarios/drafting_committee_keepout.png"
+
+era:
+  description: "1940s vintage photograph"
+  style: "silver gelatin print"
+  grain: "fine film grain"
+  negative_global: "color photo, modern clothing, extra people, crowd, multiple faces, new heads, CGI, watermark"
+
+slot:
+  id: "slot_standing_back_row"
+  bbox: [126, 10, 86, 260]            # [x, y, w, h] safe upright slot avoiding neighbor turbans/caps
+  head_anchor: [165, 104]               # [center_x, chin_y] aligned with standing neighbor Saadulla (chin y=104)
+  target_face_width: 38                 # Matching standing neighbor average (38px)
+  target_face_width_at_512: 115         # Face width in zoomed 512x512 crop
+  hair_headroom_factor: 1.0             # Headroom = 1.0 * face_height above forehead (~44px)
+  arch_top: true                        # Soft domed/curved arch top instead of flat cut
+  zoom_factor: 3.2                      # Zoom factor for head & shoulders generation
+  posture: "upright posture, symmetrical square shoulders"
+  negative_posture: "turned sideways, side view, profile, 3/4 view, three-quarter view, angled torso, tilted shoulders, twisted body, turned away, asymmetric shoulders"
+  negative_artifacts: "circle, emblem, medal, badge, logo, crest, text, watermark, cameo, oval, vignette, border, frame, gloves, white hands, hands, bare arms, cartoon, blurry, distorted"
+
+  wardrobe:
+    gentleman:
+      positive: "vintage 1940s tailored dark charcoal wool suit jacket, formal pressed white shirt collar, dark vintage silk necktie, period attire, sharp archival silver gelatin photograph"
+      negative: "stone wall, pillar, background, architecture, window, feminine blouse, dress, cardigan, tuxedo, bowtie, casual, colorful, modern clothes, t-shirt, hoodie, trousers, legs"
+    lady:
+      positive: "vintage 1940s tailored dark charcoal wool blazer jacket, pressed white silk collar, high lapels, modest period attire, sharp archival silver gelatin photograph"
+      negative: "stone wall, pillar, background, architecture, window, bare neck, bare chest, t-shirt, casual, colorful, modern clothes, jeans, revealing, cartoon, blurry, trousers, legs"
+
+# Measurement regions for standing neighbors at the same depth (no personal names)
+# Skin patches specifically located on flat forehead and cheeks
+neighbor_reference_regions:
+  - id: "standing_neighbor_left"
+    face_bbox: [290, 58, 36, 43]
+    skin_patches:
+      forehead: [303, 62, 12, 7]
+      left_cheek: [295, 77, 8, 8]
+      right_cheek: [314, 77, 8, 8]
+  - id: "standing_neighbor_center_right"
+    face_bbox: [446, 41, 34, 39]
+    skin_patches:
+      forehead: [459, 44, 11, 6]
+      left_cheek: [451, 57, 7, 8]
+      right_cheek: [470, 57, 7, 8]
+  - id: "standing_neighbor_far_right"
+    face_bbox: [617, 66, 35, 44]
+    skin_patches:
+      forehead: [628, 70, 11, 8]
+      left_cheek: [621, 88, 7, 8]
+      right_cheek: [638, 88, 8, 8]
+
+# Measured baseline skin statistics derived from pooled standing neighbor skin patches:
+# skin_luminance_median: 205.0
+# skin_luminance_mean: 195.2
+# skin_luminance_std: 27.3
+# skin_shadow_floor_p5: 133.0
+# skin_highlight_ceiling_p95: 225.0
+# high_pass_grain_sigma: 6.21
